@@ -1,0 +1,233 @@
+{
+  "commit": "0e322af87745eff34caffe4df68456ebc20d9068",
+  "first": "Qwen2.5-Coder-0.5B-Instruct-4bit",
+  "second": "Llama-3.2-1B-Instruct-4bit",
+  "initial": {
+    "input": 616,
+    "output_reencoded": 80,
+    "seconds": 0.65,
+    "response": "The `iter_slices` function iterates over a string and yields slices of the string. It handles cases where the `slice_length` is `None` or less than or equal to zero by defaulting to the length of the string. The function reads the string in chunks and yields them one by one. If `decode_unicode` is `True`, it decodes the chunks using the best available"
+  },
+  "packet": {
+    "snapshot": 2,
+    "task": "slices",
+    "dirty": 1,
+    "parseErrors": 0,
+    "modules": 37,
+    "skipped": 0,
+    "downstream": 16,
+    "omitted": false,
+    "goal": "Document iter_slices and check a partial final chunk.",
+    "next": "Supply expected values for a regression assertion.",
+    "done": "The `iter_slices` function iterates over a string and yields slices of the string. It handles cases where the `slice_length` is `None` or less than or equal to zero by defaulting to the length of the string. The function reads the string in chunks and yields them one by one. If `decode_unicode` is `True`, it decodes the chunks using the best available",
+    "source": "Qwen2.5-Coder-0.5B-Instruct-4bit",
+    "evidence": [
+      [
+        "src/requests/utils.py",
+        "unchanged"
+      ]
+    ],
+    "consumers": [
+      [
+        "src/requests/__init__.py",
+        "src/requests/utils.py"
+      ],
+      [
+        "src/requests/adapters.py",
+        "src/requests/utils.py"
+      ],
+      [
+        "src/requests/auth.py",
+        "src/requests/utils.py"
+      ]
+    ],
+    "moreConsumers": 13,
+    "worktree": [
+      "?? relay.py"
+    ]
+  },
+  "input_tokens": {
+    "replay": 2204,
+    "relay": 896,
+    "guided": 1799,
+    "focused": 392
+  },
+  "correct": {
+    "replay": 0,
+    "relay": 0,
+    "guided": 0,
+    "focused": 0
+  },
+  "packet_tokens": 234,
+  "instruction_tokens": 235,
+  "cases": {
+    "replay": [
+      {
+        "input": 735,
+        "output_reencoded": 42,
+        "seconds": 0.97,
+        "response": "```json\n[\n    \"abcde\",\n    \"abcdef\",\n    \"abcdeabcde\",\n    \"abcdeabcdeabcde\",\n    \"abcdeabcdeabcdeabcde\"\n]\n```",
+        "value": "abcde",
+        "size": 2,
+        "expected": [
+          "ab",
+          "cd",
+          "e"
+        ],
+        "correct": false
+      },
+      {
+        "input": 735,
+        "output_reencoded": 46,
+        "seconds": 0.9,
+        "response": "```json\n[\n    \"abc\",\n    \"def\",\n    \"ghi\",\n    \"jkl\",\n    \"mno\",\n    \"pqr\",\n    \"stu\",\n    \"vwx\",\n    \"yz\"\n]\n```",
+        "value": "abcdefg",
+        "size": 3,
+        "expected": [
+          "abc",
+          "def",
+          "g"
+        ],
+        "correct": false
+      },
+      {
+        "input": 734,
+        "output_reencoded": 39,
+        "seconds": 0.84,
+        "response": "```json\n[\n    \"hi\",\n    \"hii\",\n    \"hiiii\",\n    \"hiiiii\",\n    \"hiiiiii\",\n    \"hiiiiiiiii\"\n]\n```",
+        "value": "hi",
+        "size": 5,
+        "expected": [
+          "hi"
+        ],
+        "correct": false
+      }
+    ],
+    "relay": [
+      {
+        "input": 299,
+        "output_reencoded": 80,
+        "seconds": 0.87,
+        "response": "```json\n[\n    \"abcde\",\n    \"cde\",\n    \"def\",\n    \"efg\",\n    \"fgi\",\n    \"hij\",\n    \"ijk\",\n    \"jkl\",\n    \"mno\",\n    \"nopq\",\n    \"pqr\",\n    \"rstu\",\n    \"stu\",\n    \"tuv\",\n    \"uvw\",\n    \"vwx\",\n",
+        "value": "abcde",
+        "size": 2,
+        "expected": [
+          "ab",
+          "cd",
+          "e"
+        ],
+        "correct": false
+      },
+      {
+        "input": 299,
+        "output_reencoded": 1,
+        "seconds": 0.25,
+        "response": "[]",
+        "value": "abcdefg",
+        "size": 3,
+        "expected": [
+          "abc",
+          "def",
+          "g"
+        ],
+        "correct": false
+      },
+      {
+        "input": 298,
+        "output_reencoded": 1,
+        "seconds": 0.25,
+        "response": "[]",
+        "value": "hi",
+        "size": 5,
+        "expected": [
+          "hi"
+        ],
+        "correct": false
+      }
+    ],
+    "guided": [
+      {
+        "input": 600,
+        "output_reencoded": 80,
+        "seconds": 1.06,
+        "response": "# Read this to start or continue\nIn this trusted Git root run `node .relay/launch.cjs`. If you are Codex, prefix the command with `RELAY_PROVIDER=codex`. This installs missing packages, starts a local file watcher (20 min idle timeout) and returns the latest handoff. If unavailable use `python3 relay.py resume`.\n\nRespect the user's current",
+        "value": "abcde",
+        "size": 2,
+        "expected": [
+          "ab",
+          "cd",
+          "e"
+        ],
+        "correct": false
+      },
+      {
+        "input": 600,
+        "output_reencoded": 80,
+        "seconds": 1.06,
+        "response": "# Read this to start or continue\nIn this trusted Git root run `node .relay/launch.cjs`. If you are Codex, prefix the command with `RELAY_PROVIDER=codex`. This installs missing packages, starts a local file watcher (20 min idle timeout) and returns the latest handoff. If unavailable use `python3 relay.py resume`.\n\nRespect the user's current",
+        "value": "abcdefg",
+        "size": 3,
+        "expected": [
+          "abc",
+          "def",
+          "g"
+        ],
+        "correct": false
+      },
+      {
+        "input": 599,
+        "output_reencoded": 80,
+        "seconds": 1.06,
+        "response": "# Read this to start or continue\nIn this trusted Git root run `node .relay/launch.cjs`. If you are Codex, prefix the command with `RELAY_PROVIDER=codex`. This installs missing packages, starts a local file watcher (20 min idle timeout) and returns the latest handoff. If unavailable use `python3 relay.py resume`.\n\nRespect the user's current",
+        "value": "hi",
+        "size": 5,
+        "expected": [
+          "hi"
+        ],
+        "correct": false
+      }
+    ],
+    "focused": [
+      {
+        "input": 131,
+        "output_reencoded": 80,
+        "seconds": 0.72,
+        "response": "['abcde', 'abced', 'abceda', 'abceda', 'abceda', 'abceda', 'abceda', 'abceda', 'abceda', 'abceda', 'abceda', 'abceda', 'abceda', 'abceda', 'abceda', 'abceda', 'ab",
+        "value": "abcde",
+        "size": 2,
+        "expected": [
+          "ab",
+          "cd",
+          "e"
+        ],
+        "correct": false
+      },
+      {
+        "input": 131,
+        "output_reencoded": 22,
+        "seconds": 0.29,
+        "response": "['abcdefg', 'abcde', 'abced', 'abcedf', 'abcedfg']",
+        "value": "abcdefg",
+        "size": 3,
+        "expected": [
+          "abc",
+          "def",
+          "g"
+        ],
+        "correct": false
+      },
+      {
+        "input": 130,
+        "output_reencoded": 76,
+        "seconds": 0.75,
+        "response": "['hi', 'hia', 'hiia', 'hiaa', 'hiaaa', 'hiaaaa', 'hiaaaaa', 'hiaaaaaa', 'hiaaaaaaa', 'hiaaaaaaaa', 'hiaaaaaaaaa', 'hiaaaaaaaaaa', 'hiaaaaaaaaaaa', 'hiaaaaaaaaaaaa', 'hiaaaaa",
+        "value": "hi",
+        "size": 5,
+        "expected": [
+          "hi"
+        ],
+        "correct": false
+      }
+    ]
+  }
+}

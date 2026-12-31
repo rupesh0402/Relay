@@ -1,0 +1,110 @@
+{
+  "baseline": "6 passed, 210 deselected in 0.04s",
+  "claude": {
+    "cli": "claude",
+    "calls": [
+      {
+        "model": "Qwen2.5-Coder-0.5B-Instruct-4bit",
+        "input": 47,
+        "output_reencoded": 9,
+        "answer": "[\"ab\", \"cd\", \"e\"]"
+      }
+    ]
+  },
+  "claude_match": true,
+  "cutoff": {
+    "provider": "claude-local",
+    "action": "pause",
+    "remaining": 5,
+    "checkpoint": {
+      "reason": "low quota",
+      "paths": [],
+      "total": 0
+    }
+  },
+  "blocked": true,
+  "gemini": {
+    "cli": "gemini",
+    "calls": [
+      {
+        "model": "Llama-3.2-1B-Instruct-4bit",
+        "input": 53,
+        "output_reencoded": 9,
+        "answer": "[\"ab\", \"cd\", \"e\"]"
+      },
+      {
+        "model": "Llama-3.2-1B-Instruct-4bit",
+        "input": 53,
+        "output_reencoded": 9,
+        "answer": "[\"ab\", \"cd\", \"e\"]"
+      }
+    ]
+  },
+  "gemini_match": true,
+  "stale": "stale: rerun check",
+  "focused": "7 passed, 210 deselected in 0.03s",
+  "suite": "204 passed, 13 skipped, 6 warnings in 0.07s",
+  "check": {
+    "saved": 6,
+    "observed": {
+      "program": "python",
+      "exit": 0,
+      "stdout": ".......                                                                  [100%]\n7 passed, 210 deselected in 0.02s",
+      "clipped": false
+    }
+  },
+  "resumed": {
+    "snapshot": 6,
+    "task": "partial",
+    "dirty": 1,
+    "parseErrors": 0,
+    "modules": 36,
+    "skipped": 0,
+    "downstream": 15,
+    "omitted": false,
+    "observed": {
+      "program": "python",
+      "exit": 0,
+      "stdout": ".......                                                                  [100%]\n7 passed, 210 deselected in 0.02s",
+      "clipped": false
+    },
+    "goal": "Test iter_slices(\"abcde\", 2) with a partial last chunk",
+    "next": "Verify tests in fresh session.",
+    "done": "[\"ab\", \"cd\", \"e\"]",
+    "source": "gemini-local",
+    "evidence": [
+      [
+        "src/requests/utils.py",
+        "unchanged"
+      ],
+      [
+        "tests/test_utils.py",
+        "unchanged"
+      ]
+    ],
+    "auto": {
+      "utc": "2026-12-26 17:07:54",
+      "reason": "low quota",
+      "paths": [],
+      "total": 0
+    },
+    "consumers": [
+      [
+        "src/requests/__init__.py",
+        "src/requests/utils.py"
+      ],
+      [
+        "src/requests/adapters.py",
+        "src/requests/utils.py"
+      ],
+      [
+        "src/requests/auth.py",
+        "src/requests/utils.py"
+      ]
+    ],
+    "moreConsumers": 12,
+    "worktree": [
+      "M tests/test_utils.py"
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "commit": "0e322af87745eff34caffe4df68456ebc20d9068",
+  "first": "Llama-3.2-1B-Instruct-4bit",
+  "second": "Qwen2.5-Coder-0.5B-Instruct-4bit",
+  "initial": {
+    "input": 622,
+    "output_reencoded": 68,
+    "seconds": 1.02,
+    "response": "Here's a summary of the `iter_slices` function in one sentence for a maintainer:\n\nThe `iter_slices` function allows you to iterate over slices of a string, which can be useful for handling large strings or streaming data, and can be used in conjunction with other functions like `iter_content` to handle content consumption and decoding."
+  },
+  "packet": {
+    "snapshot": 3,
+    "task": "slices",
+    "dirty": 1,
+    "parseErrors": 0,
+    "modules": 37,
+    "skipped": 0,
+    "downstream": 16,
+    "omitted": false,
+    "goal": "Document iter_slices and check a partial final chunk.",
+    "next": "Supply expected values for a regression assertion.",
+    "done": "Here's a summary of the `iter_slices` function in one sentence for a maintainer:\n\nThe `iter_slices` function allows you to iterate over slices of a string, which can be useful for handling large strings or streaming data, and can be used in conjunction with other functions like `iter_content` to handle content consumption and decoding.",
+    "source": "Llama-3.2-1B-Instruct-4bit",
+    "evidence": [
+      [
+        "src/requests/utils.py",
+        "unchanged"
+      ]
+    ],
+    "consumers": [
+      [
+        "src/requests/__init__.py",
+        "src/requests/utils.py"
+      ],
+      [
+        "src/requests/adapters.py",
+        "src/requests/utils.py"
+      ],
+      [
+        "src/requests/auth.py",
+        "src/requests/utils.py"
+      ]
+    ],
+    "moreConsumers": 13,
+    "worktree": [
+      "?? relay.py"
+    ]
+  },
+  "input_tokens": {
+    "replay": 2147,
+    "relay": 845,
+    "guided": 1751,
+    "focused": 374
+  },
+  "correct": {
+    "replay": 0,
+    "relay": 1,
+    "guided": 1,
+    "focused": 0
+  },
+  "packet_tokens": 223,
+  "instruction_tokens": 236,
+  "cases": {
+    "replay": [
+      {
+        "input": 716,
+        "output_reencoded": 49,
+        "seconds": 0.41,
+        "response": "The `iter_slices` function allows you to iterate over slices of a string, which can be useful for handling large strings or streaming data, and can be used in conjunction with other functions like `iter_content` to handle content consumption and decoding.",
+        "value": "abcde",
+        "size": 2,
+        "expected": [
+          "ab",
+          "cd",
+          "e"
+        ],
+        "correct": false
+      },
+      {
+        "input": 716,
+        "output_reencoded": 49,
+        "seconds": 0.39,
+        "response": "The `iter_slices` function allows you to iterate over slices of a string, which can be useful for handling large strings or streaming data, and can be used in conjunction with other functions like `iter_content` to handle content consumption and decoding.",
+        "value": "abcdefg",
+        "size": 3,
+        "expected": [
+          "abc",
+          "def",
+          "g"
+        ],
+        "correct": false
+      },
+      {
+        "input": 715,
+        "output_reencoded": 49,
+        "seconds": 0.39,
+        "response": "The `iter_slices` function allows you to iterate over slices of a string, which can be useful for handling large strings or streaming data, and can be used in conjunction with other functions like `iter_content` to handle content consumption and decoding.",
+        "value": "hi",
+        "size": 5,
+        "expected": [
+          "hi"
+        ],
+        "correct": false
+      }
+    ],
+    "relay": [
+      {
+        "input": 282,
+        "output_reencoded": 8,
+        "seconds": 0.12,
+        "response": "```json\n[\"abcde\"]\n```",
+        "value": "abcde",
+        "size": 2,
+        "expected": [
+          "ab",
+          "cd",
+          "e"
+        ],
+        "correct": false
+      },
+      {
+        "input": 282,
+        "output_reencoded": 8,
+        "seconds": 0.12,
+        "response": "```json\n[\"abcdefg\"]\n```",
+        "value": "abcdefg",
+        "size": 3,
+        "expected": [
+          "abc",
+          "def",
+          "g"
+        ],
+        "correct": false
+      },
+      {
+        "input": 281,
+        "output_reencoded": 7,
+        "seconds": 0.12,
+        "response": "```json\n[\"hi\"]\n```",
+        "value": "hi",
+        "size": 5,
+        "expected": [
+          "hi"
+        ],
+        "correct": true
+      }
+    ],
+    "guided": [
+      {
+        "input": 584,
+        "output_reencoded": 8,
+        "seconds": 0.2,
+        "response": "```json\n[\"abcde\"]\n```",
+        "value": "abcde",
+        "size": 2,
+        "expected": [
+          "ab",
+          "cd",
+          "e"
+        ],
+        "correct": false
+      },
+      {
+        "input": 584,
+        "output_reencoded": 8,
+        "seconds": 0.2,
+        "response": "```json\n[\"abcdefg\"]\n```",
+        "value": "abcdefg",
+        "size": 3,
+        "expected": [
+          "abc",
+          "def",
+          "g"
+        ],
+        "correct": false
+      },
+      {
+        "input": 583,
+        "output_reencoded": 7,
+        "seconds": 0.2,
+        "response": "```json\n[\"hi\"]\n```",
+        "value": "hi",
+        "size": 5,
+        "expected": [
+          "hi"
+        ],
+        "correct": true
+      }
+    ],
+    "focused": [
+      {
+        "input": 125,
+        "output_reencoded": 14,
+        "seconds": 0.1,
+        "response": "```json\n[\n    \"abc\",\n    \"def\"\n]\n```",
+        "value": "abcde",
+        "size": 2,
+        "expected": [
+          "ab",
+          "cd",
+          "e"
+        ],
+        "correct": false
+      },
+      {
+        "input": 125,
+        "output_reencoded": 22,
+        "seconds": 0.13,
+        "response": "```json\n[\n    \"abcdefg\",\n    \"bcdefg\",\n    \"defg\"\n]\n```",
+        "value": "abcdefg",
+        "size": 3,
+        "expected": [
+          "abc",
+          "def",
+          "g"
+        ],
+        "correct": false
+      },
+      {
+        "input": 124,
+        "output_reencoded": 26,
+        "seconds": 0.14,
+        "response": "```json\n[\n    \"hi\",\n    \"hi\",\n    \"hi\",\n    \"hi\",\n    \"hi\"\n]\n```",
+        "value": "hi",
+        "size": 5,
+        "expected": [
+          "hi"
+        ],
+        "correct": false
+      }
+    ]
+  }
+}

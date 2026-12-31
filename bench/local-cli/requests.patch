@@ -1,0 +1,12 @@
+diff --git a/tests/test_utils.py b/tests/test_utils.py
+index 5e9b56e..6de03f5 100644
+--- a/tests/test_utils.py
++++ b/tests/test_utils.py
+@@ -956,3 +956,7 @@ def test_should_bypass_proxies_win_registry_ProxyOverride_value(monkeypatch):
+     monkeypatch.setattr(winreg, "OpenKey", OpenKey)
+     monkeypatch.setattr(winreg, "QueryValueEx", QueryValueEx)
+     assert should_bypass_proxies("http://example.com/", None) is False
++
++
++def test_iter_slices_partial_last_chunk():
++    assert list(iter_slices("abcde", 2)) == ["ab", "cd", "e"]

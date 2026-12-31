@@ -1,0 +1,18 @@
+#!/bin/bash
+set -eu
+here="$(cd "$(dirname "$0")" && pwd)"
+if [ -r "$here/local.env" ]; then source "$here/local.env"; fi
+: "${RELAY_PYTHON:?Set RELAY_PYTHON to a Python with mlx-lm}"
+: "${RELAY_QWEN:?Set RELAY_QWEN to local MLX model directory}"
+: "${RELAY_LLAMA:?Set RELAY_LLAMA to local MLX model directory}"
+export RELAY_QWEN RELAY_LLAMA
+case "${1:-}" in
+claude|gemini)
+  if [ "$#" -ge 2 ]; then
+    printf '%s\n' "$2" | "$RELAY_PYTHON" "$here/local.py" "$1"
+  else
+    "$RELAY_PYTHON" "$here/local.py" "$1"
+  fi ;;
+trial) "$RELAY_PYTHON" "$here/trial.py" ;;
+*) echo 'Usage: run-local claude|gemini "prompt" or run-local trial in a disposable Requests checkout' >&2; exit 2 ;;
+esac
